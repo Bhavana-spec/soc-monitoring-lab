@@ -1,0 +1,22 @@
+
+# macOS
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Elasticsearch data
+elasticsearch/data/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Filebeat registry and runtime data
+filebeat/data/
+
+# Temporary files
+*.tmp
+*.swp

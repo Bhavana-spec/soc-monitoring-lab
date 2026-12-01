@@ -1,0 +1,39 @@
+# CATEGORY 1: SQL INJECTION
+
+alert http any any -> any 80 (msg:"SOC LAB - Possible UNION-based SQL injection"; flow:established,to_server; http.uri; content:"union"; nocase; content:"select"; nocase; priority:1; sid:1000101; rev:2;)
+
+alert http any any -> any 80 (msg:"SOC LAB - Possible time-based SQL injection"; flow:established,to_server; http.uri; pcre:"/(sleep|benchmark)\s*\(/i"; priority:1; sid:1000102; rev:2;)
+
+# CATEGORY 2: CROSS-SITE SCRIPTING
+
+# Rule 1000103 - Script tag in URI
+alert http any any -> any 80 (msg:"SOC LAB - Possible XSS script injection"; flow:established,to_server; http.uri; content:"<script"; nocase; priority:2; sid:1000103; rev:2;)
+# Rule 1000104 - URL-encoded script tag
+alert http any any -> any 80 (msg:"SOC LAB - Possible URL-encoded XSS"; flow:established,to_server; http.uri.raw; content:"%3cscript"; nocase; priority:2; sid:1000104; rev:2;)
+
+
+# CATEGORY 3: DIRECTORY TRAVERSAL
+
+# Rule 1000105 - Directory traversal sequence
+alert http any any -> any 80 (msg:"SOC LAB - Possible directory traversal"; flow:established,to_server; http.uri; content:"../"; sid:1000105; rev:1;)
+
+# Rule 1000106 - URL-encoded directory traversal
+alert http any any -> any 80 (msg:"SOC LAB - Possible encoded directory traversal"; flow:established,to_server; http.uri.raw; content:"%2e%2e%2f"; nocase; priority:2; sid:1000106; rev:2;)
+alert http any any -> any 80 (msg:"SOC LAB - Possible command injection indicator"; flow:established,to_server; http.uri; content:"whoami"; nocase; sid:1000107; rev:2;)
+
+# CATEGORY 5: WEB RECONNAISSANCE
+
+# Rule 1000108 - SQLMap user agent
+alert http any any -> any 80 (msg:"SOC LAB - SQLMap scanner user agent detected"; flow:established,to_server; http.user_agent; content:"sqlmap"; nocase; sid:1000108; rev:1;)
+
+# Rule 1000109 - Sensitive environment file access
+alert http any any -> any 80 (msg:"SOC LAB - Sensitive .env file access attempt"; flow:established,to_server; http.uri; content:".env"; nocase; sid:1000109; rev:1;)
+
+# Rule 1000110 - Git configuration exposure attempt
+alert http any any -> any 80 (msg:"SOC LAB - Git configuration access attempt"; flow:established,to_server; http.uri; content:"/.git/config"; nocase; sid:1000110; rev:1;)
+
+
+# CATEGORY 6: SUSPICIOUS HTTP METHODS
+
+# Rule 1000111 - HTTP TRACE method
+alert http any any -> any 80 (msg:"SOC LAB - Suspicious HTTP TRACE method"; flow:established,to_server; http.method; content:"TRACE"; nocase; sid:1000111; rev:1;)
