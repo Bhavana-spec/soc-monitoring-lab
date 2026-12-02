@@ -188,7 +188,8 @@ docker compose ps
 
 
 ### 4. Validate Suricata configuration
-docker exec suricata suricata -T -c /etc/suricata/suricata.yaml
+docker exec suricata suricata -
+T -c /etc/suricata/suricata.yaml
 
 
 ### 5. Access the services
@@ -230,6 +231,31 @@ All security testing is performed within a controlled local lab environment usin
 The detection rules are designed to identify suspicious traffic patterns. They do not independently establish successful exploitation, compromise or data disclosure.
 
 The Elasticsearch security configuration in this lab is intended only for an isolated local environment. It should not be exposed to untrusted networks or used as a production security configuration.
+
+## Kibana Screenshots
+
+The following screenshots demonstrate the SOC monitoring dashboard, alert visualisations and individual security events detected by Suricata and analysed in Kibana.
+
+### 1. Enterprise SOC Monitoring Dashboard
+![Enterprise SOC Monitoring Dashboard](screenshots/01-enterprise-soc-dashboard.png)
+
+### 2. Alert Severity Distribution
+![Alert Severity Distribution](screenshots/02-alert-severity-distribution.png)
+
+### 3. Alerts Over Time
+![Alerts Over Time](screenshots/03-alerts-over-time.png)
+
+### 4. Recent Security Alerts
+![Recent Security Alerts](screenshots/04-recent-security-alerts.png)
+
+### 5. Suricata Detection Events in Discover
+![Detection Events in Discover](screenshots/05-detection-events-discover.png)
+
+### 6. Individual XSS Alert Details
+![XSS Alert Event Details](screenshots/06-xss-alert-event-details.png)
+
+### 7. XSS Alert JSON Evidence
+![XSS Alert JSON Event](screenshots/07-xss-alert-json-event.png)
 
 ## Future Improvements
 
