@@ -231,6 +231,18 @@ All security testing is performed within a controlled local lab environment usin
 The detection rules are designed to identify suspicious traffic patterns. They do not independently establish successful exploitation, compromise or data disclosure.
 
 The Elasticsearch security configuration in this lab is intended only for an isolated local environment. It should not be exposed to untrusted networks or used as a production security configuration.
+## DVWA Testing Environment
+
+DVWA (Damn Vulnerable Web Application) was used as a controlled environment to generate vulnerable web traffic and validate the custom Suricata detection rules.
+
+### 1. DVWA Homepage
+![DVWA Homepage](screenshots/08-dvwa-homepage.png)
+
+### 2. SQL Injection Testing
+![DVWA SQL Injection Module](screenshots/09-dvwa-sqli-module.png)
+
+### 3. Reflected XSS Testing
+![DVWA XSS Module](screenshots/10-dvwa-xss-module.png)
 
 ## Kibana Screenshots
 
@@ -256,6 +268,23 @@ The following screenshots demonstrate the SOC monitoring dashboard, alert visual
 
 ### 7. XSS Alert JSON Evidence
 ![XSS Alert JSON Event](screenshots/07-xss-alert-json-event.png)
+
+## Kibana Dashboard Import
+
+The repository includes an exported Kibana dashboard and its related saved objects.
+
+### Importing the Dashboard
+
+1. Clone the repository.
+2. Start the Docker environment using `docker compose up -d`.
+3. Open Kibana at http://localhost:5601.
+4. Navigate to Stack Management → Saved Objects.
+5. Click Import.
+6. Select `kibana/enterprise-soc-dashboard.ndjson`.
+7. Complete the import.
+
+The imported dashboard uses the `filebeat-*` data view. Ensure that Suricata events have been ingested into Elasticsearch before analysing the dashboard.
+
 
 ## Future Improvements
 
